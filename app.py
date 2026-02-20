@@ -1,9 +1,12 @@
 import os
+from pathlib import Path
 import httpx
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
+
+ROOT = Path(__file__).parent
 
 app = FastAPI()
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -51,7 +54,7 @@ def local_match(text: str) -> str:
 
 @app.get("/")
 async def index():
-    return FileResponse("index.html")
+    return HTMLResponse((ROOT / "index.html").read_text())
 
 @app.post("/solve")
 async def solve(req: Req):

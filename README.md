@@ -4,21 +4,21 @@ Tell the AI what you are good at and get 3 unique job ideas.
 
 ## Demo
 
-**Live Demo:** `https://YOUR-APP-NAME.onrender.com`
+**Live Demo:** `https://career-path-matcher.vercel.app`
 
 ---
 
-## Deploy on Render (Free Tier)
+## Deploy on Vercel (Free Tier)
 
 1. Push this repo to GitHub.
-2. Go to [https://render.com](https://render.com) and create a **New Web Service**.
-3. Connect your GitHub repo.
-4. Set the following:
-   - **Environment:** Python 3
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `python app.py`
-5. Add environment variables (optional — see below).
+2. Go to [https://vercel.com](https://vercel.com) and click **Add New Project**.
+3. Import your GitHub repo `GauravPatil2515/Career-Path-Matcher`.
+4. Framework Preset: **Other**.
+5. Click **Environment Variables** and add:
+   - `GROQ_API_KEY` → your Groq API key
 6. Click **Deploy**.
+
+Vercel auto-detects `vercel.json` and deploys FastAPI as a serverless function.
 
 ---
 
@@ -28,7 +28,6 @@ Tell the AI what you are good at and get 3 unique job ideas.
 |---|---|---|
 | `GROQ_API_KEY` | Optional | Groq API key for LLM responses |
 | `OPENROUTER_API_KEY` | Optional | OpenRouter fallback API key |
-| `PORT` | Auto-set by Render | Port to run the server on |
 
 If no API key is set, the app falls back to built-in keyword-based career matching.
 
