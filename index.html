@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Path Matcher</title>
+<style>
+  body { font-family: sans-serif; max-width: 520px; margin: 60px auto; padding: 0 20px; background: #f5f5f5; }
+  h1 { font-size: 1.6rem; color: #222; }
+  p { color: #555; font-size: 0.95rem; }
+  textarea { width: 100%; height: 80px; padding: 10px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; resize: vertical; box-sizing: border-box; }
+  button { margin-top: 10px; padding: 10px 24px; font-size: 1rem; background: #4f46e5; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #4338ca; }
+  #output { margin-top: 20px; background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 16px; min-height: 60px; font-size: 1rem; white-space: pre-wrap; color: #333; }
+  #status { font-size: 0.85rem; color: #888; margin-top: 6px; }
+</style>
+</head>
+<body>
+<h1>Career Path Matcher</h1>
+<p>Tell us what you are good at (e.g. "talking to people" and "video games") and we will suggest 3 career ideas.</p>
+<textarea id="inp" placeholder="I am good at..."></textarea>
+<br>
+<button onclick="go()">Find My Careers</button>
+<div id="status"></div>
+<div id="output">Your career suggestions will appear here.</div>
+
+<script>
+async function go() {
+  const inp = document.getElementById("inp").value;
+  const out = document.getElementById("output");
+  const st = document.getElementById("status");
+  out.textContent = "Thinking...";
+  st.textContent = "";
+  try {
+    const res = await fetch("/solve", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: inp })
+    });
+    const json = await res.json();
+    out.textContent = json.output;
+    st.textContent = "";
+  } catch (e) {
+    out.textContent = "Something went wrong. Please try again.";
+    st.textContent = e.message;
+  }
+}
+
+document.getElementById("inp").addEventListener("keydown", function(e) {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); go(); }
+});
+</script>
+</body>
+</html>
